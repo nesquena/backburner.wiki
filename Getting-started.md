@@ -1,7 +1,7 @@
 Backburner allows you to create jobs and place them on a beanstalk queue, and later pull those jobs off the queue and
 process them asynchronously. This guide walks you through the "happy path" to using Backburner.
 
-First, you need to [[setup Backburner|Setup]].
+First, if you haven't yet then you need to [[setup Backburner|Setup]].
 
 ## Enqueuing Jobs
 
