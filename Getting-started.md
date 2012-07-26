@@ -48,3 +48,15 @@ so you can run:
 $ bundle exec rake backburner:work
 $ QUEUES=newsletter-sender,push-message bundle exec rake backburner:work
 ```
+
+You can also just work jobs in ruby using:
+
+```ruby
+Backburner.work
+```
+
+This will process jobs in all queues but you can also restrict processing to specific queues:
+
+```ruby
+Backburner.work('newsletter_sender')
+```
