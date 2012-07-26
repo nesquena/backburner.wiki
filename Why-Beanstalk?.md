@@ -1,21 +1,3 @@
-## Why Backburner?
-
-Backburner is well tested and has a familiar, no-nonsense approach to job processing but that is of secondary importance.
-Let's face it; there are a lot of options for background job processing. [DelayedJob](https://github.com/collectiveidea/delayed_job),
-and [Resque](https://github.com/defunkt/resque) are the first that come to mind immediately. So, how do we make sense
-of which one to use? And why use Backburner over other alternatives?
-
-The key to understanding the differences lies in understanding the different projects and protocols that power these popular queue
-libraries under the hood. Every job queue requires a queue store that jobs are put into and pulled out of. 
-In the case of Resque, jobs are processed through **Redis**, a persistent key-value store. In the case of DelayedJob, jobs are processed through 
-**ActiveRecord** and a database such as PostgreSQL.
-
-The work queue underlying these gems tells you infinitely more about the differences then anything else. 
-Beanstalk is probably the best solution for job queues available today for many reasons. 
-The real question then is... "Why Beanstalk?".
-
-## Why Beanstalk?
-
 Illya has an excellent blog post 
 [Scalable Work Queues with Beanstalk](http://www.igvita.com/2010/05/20/scalable-work-queues-with-beanstalk/) and
 Adam Wiggins posted [an excellent comparison](http://adam.heroku.com/past/2010/4/24/beanstalk_a_simple_and_fast_queueing_backend/).
