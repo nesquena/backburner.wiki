@@ -34,7 +34,7 @@ User.async(:pri => 100, :delay => 10.seconds).reset_password(@user.id)
 
 The queue name used by default is the normalized class name (i.e `{namespace}.user`) if not otherwise specified. Note you are able to pass `pri`, `ttr`, `delay` and `queue` directly as options into `async`.
 
-### Working Jobs
+## Working Jobs
 
 The Backburner worker exists as a rake task:
 
