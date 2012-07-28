@@ -172,3 +172,63 @@ class Post
   end
 end
 ```
+
+Ok, now all our jobs are backgrounded successfully. Now time to setup workers to process these jobs. For now, let's setup one worker that processes everything. The best way to do this is using [God](http://godrb.com/). Let's create a few god recipes:
+
+```ruby
+# /etc/god/sample-blog-worker-1
+God.watch do |w|
+  w.name   = "sample-blog-worker-1"
+  w.dir    = '/path/to/app/dir'
+  w.env = { 'PADRINO_ENV' => 'production', 'QUEUES' => 'user-mailer,facebook,post-precache' }
+  w.group    = 'sample-blog-workers'
+  w.interval = 30.seconds
+  w.start = "bundle exec rake -f Rakefile backburner:start"
+  w.log   = "/var/log/god/sample-blog-worker-1.log"
+
+  # restart if memory gets too high
+  w.transition(:up, :restart) do |on|
+    on.condition(:memory_usage) do |c|
+      c.above = 50.megabytes
+      c.times = 3
+    end
+  end
+
+  # determine the state on startup
+  w.transition(:init, { true => :up, false => :start }) do |on|
+    on.condition(:process_running) do |c|
+      c.running = true
+    end
+  end
+
+  # determine when process has finished starting
+  w.transition([:start, :restart], :up) do |on|
+    on.condition(:process_running) do |c|
+      c.running = true
+      c.interval = 5.seconds
+    end
+
+    # failsafe
+    on.condition(:tries) do |c|
+      c.times = 5
+      c.transition = :start
+      c.interval = 5.seconds
+    end
+  end
+
+  # start if process is not running
+  w.transition(:up, :start) do |on|
+    on.condition(:process_running) do |c|
+      c.running = false
+    end
+  end
+end
+```
+
+Notice the `QUEUES` which specifies the jobs to work. Now you can start the worker:
+
+```bash
+$ god start sample-blog-workers
+```
+
+and you should be good to go. The worker will process jobs and your application will properly enqueue them.
