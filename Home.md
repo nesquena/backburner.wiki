@@ -1,4 +1,6 @@
-Welcome to the backburner wiki! You should get started with the [[Backburner-Tutorial]] which takes you through a detailed tutorial of setting up and deploying Backburner.
+Welcome to the backburner wiki! 
+
+You might want to get started with the [[Backburner-Tutorial]] which takes you through a detailed overview of setting up and deploying Backburner.
 
 Also, check out all the sections below:
  
