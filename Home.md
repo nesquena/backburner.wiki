@@ -1,6 +1,6 @@
 Welcome to the backburner wiki! 
 
-You might want to get started with the [[Backburner-Tutorial]] which takes you through a detailed overview of setting up and deploying Backburner.
+You might want to get started with the [[Backburner Tutorial]] which takes you through a detailed overview of setting up and deploying Backburner.
 
 Also, check out all the sections below:
  
@@ -8,5 +8,5 @@ Also, check out all the sections below:
  * [[Why Beanstalk]]
  * [[Setup]]
  * [[Getting Started]]
- * [[Backburner-Tutorial]]
+ * [[Backburner Tutorial]]
  * [[FAQ]]
