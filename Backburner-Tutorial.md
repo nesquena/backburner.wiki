@@ -173,6 +173,8 @@ class Post
 end
 ```
 
+## Processing Jobs
+
 Ok, now all our jobs are backgrounded successfully. Now time to setup workers to process these jobs. For now, let's setup one worker that processes everything. The best way to do this is using [God](http://godrb.com/). Let's create a few god recipes:
 
 ```ruby
