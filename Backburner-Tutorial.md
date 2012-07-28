@@ -20,10 +20,12 @@ These four tasks are the first things needed to be backgrounded. Let's suppose w
 ```ruby
 class UserMailer
   def self.deliver_user_welcome(user_id)
+    user = User.find(user_id)
     # ...send email to user_id...
   end
 
   def self.deliver_reset_password(user_id)
+    user = User.find(user_id)
     # ...send reset password email to user_id...
   end
 end
@@ -52,6 +54,10 @@ We also have a method we wrote that fetches a user's facebook account informatio
 
 ```ruby
 class User
+  after_create :fetch_fb_data
+
+  protected
+
   def fetch_fb_data
     facebook = FacebookFakeClient.new(self.access_token)
     fb_user = facebook.get(:user) # Sends a fb api request
@@ -92,3 +98,77 @@ end
 Here we have setup beanstalk to a local instance and setup a prefix for all backburner tubes. The prefix ensures no tube name collisions with other apps using beanstalkd. We also have every job error reporting to airbrake so we can track jobs that failed and why.
 
 ## Backgrounding Tasks
+
+Time to start backgrounding tasks. Let's start with the emails that need to be sent for welcome and password  reset. If you recall above, we have access to a `UserMailer` which delivers the mail.
+
+In Backburner, the easiest way to kick off background jobs is to include `Backburner::Performable` in any object:
+
+```ruby
+class UserMailer
+  include Backburner::Performable
+  # queue "user-mailer"
+
+  # ... sending emails ...
+end
+``` 
+
+There is no need to change the methods that were already available. Next, when we invoke the methods we can background them by adding `async` in front of the method call:
+
+```ruby
+class User
+  after_create :deliver_welcome_email
+
+  protected
+
+  def reset_password!
+    # ...reset password
+    UserMailer.async.deliver_reset_password(user_id)
+  end
+
+  def deliver_welcome_email
+    UserMailer.async.deliver_user_welcome(self.id)
+  end
+end
+```
+
+And that's all! Now those emails are sent asynchronously through backburner. Next, let's tackle fetching facebook data to store in the user:
+
+```ruby
+class User
+  include Backburner::Performable
+
+  after_create lambda { |u| u.async(:queue => "facebook").fetch_fb_data }
+
+  protected
+  
+  def fetch_fb_data
+    # ...same as above...
+  end
+end
+```
+
+Here we just changed the `after_create` hook to use `async`. Notice we also specified the queue as "facebook" so that this job goes into a special job queue and not into the default "user" queue. Now that is fully backgrounded. Finally, let's setup the pre-warming cache. Let's create a new caching class:
+
+```ruby
+class PostPrecache
+  include Backburner::Performable
+  
+  # Caches the post into memcache after creation so that it is fast for all readers.
+  def self.cache(post_id)
+    post = Post.find(post_id)
+    Padrino.cache.fetch("post-#{post_id}-html") { post.to_html }
+  end
+end
+```
+
+and then use this when a post is created:
+
+```ruby
+class Post
+  after_create :prewarm_cache
+
+  def prewarm_cache
+    PostPrecache.async.cache(self.id)
+  end
+end
+```
