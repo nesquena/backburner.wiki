@@ -110,7 +110,7 @@ class UserMailer
 
   # ... sending emails ...
 end
-``` 
+```
 
 There is no need to change the methods that were already available. Next, when we invoke the methods we can background them by adding `async` in front of the method call:
 
