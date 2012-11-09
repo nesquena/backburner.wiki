@@ -59,5 +59,5 @@ This will have the worker used by default for all job processing. You can also c
 explicitly when calling `Backburner.work`:
 
 ```ruby
-Backburner.work('newsletter_sender', :worker => Backburner::Workers::Threaded)
+Backburner.work('newsletter_sender', :worker => AlternateWorker)
 ```
