@@ -18,10 +18,8 @@ class AlternateWorker < Backburner::Worker
   # Starts processing new jobs indefinitely.
   # Primary way to consume and process jobs within specified tubes.
   def start
-    # Invoke the prepare method
-    prepare
-    # Loop over and over processing a job from the tubes
-    loop { work_one_job }
+    prepare # Invoke the prepare method defined above
+    loop { work_one_job } # Loop over and over processing a job from the tubes
   end
 
   # Processing the tube names
