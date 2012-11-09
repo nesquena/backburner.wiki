@@ -1,4 +1,4 @@
-In Backburner, there are actually multiple different strategies for processing jobs
+In Backburner, there are actually many different strategies for processing jobs
 which are reflected by multiple workers. Custom workers can be defined fairly easily. 
 Simply subclass `Backburner::Worker` and then define a few key methods:
 
