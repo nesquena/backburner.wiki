@@ -9,4 +9,5 @@ Also, check out all the sections below:
  * [[Setup]]
  * [[Getting Started]]
  * [[Backburner Tutorial]]
+ * [[Defining Workers]]
  * [[FAQ]]
