@@ -46,6 +46,7 @@ When defining you have access to several existing worker methods, a [few key hel
   * `log_info` - Used to log information to specified logger.
   * `log_error` - Used to log errors to specified logger.
 
+For reference, check out the [simple worker](https://github.com/nesquena/backburner/blob/master/lib/backburner/workers/simple.rb).
 Once your worker is defined, you can set the worker as the default with:
 
 ```ruby
