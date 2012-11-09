@@ -13,16 +13,18 @@ because it is an in-memory, event-driven system. Powered by libevent under the h
 it requires zero setup (launch and forget, ala memcached), optional log based persistence, an easily parsed ASCII protocol, 
 and a rich set of tools for job management that go well beyond a simple FIFO work queue.
 
-Beanstalk supports the following features natively, out of the box, without any questions asked:
- 
- * **Parallel Queues** - Supports multiple work queues, which are created and deleted on demand.
- * **Reliable** - Beanstalk’s reserve, work, delete cycle, with a timeout on a job, means bad clients basically can't lose a job.
- * **Scheduling** - Delay enqueuing jobs by a specified interval to schedule processing later.
- * **Fast** - Beanstalkd is **significantly** [faster then alternatives](http://adam.heroku.com/past/2010/4/24/beanstalk_a_simple_and_fast_queueing_backend). Easily processes thousands of jobs a second.
- * **Priorities** - Specify a higher priority and those jobs will jump ahead to be processed first accordingly.
- * **Persistence** - Jobs are stored in memory for speed (ala memcached), but also logged to disk for safe keeping.
- * **Federation** - Fault-tolerance and horizontal scalability is provided the same way as Memcache - through federation by the client.
- * **Buried jobs** - When a job causes an error, you can bury it which keeps it around for later debugging and inspection.
+Beanstalkd supports the following features out of the box:
+
+| Feature | Description                     |
+| ------- | ------------------------------- |
+| **Parallelized**    | Supports multiple work queues created on demand. |
+| **Reliable**        | Beanstalk’s reserve, work, delete cycle ensures reliable processing. |
+| **Scheduling**      | Delay enqueuing jobs by a specified interval to schedule processing later |
+| **Fast**            | Processes thousands of jobs per second without breaking a sweat. |
+| **Priorities**      | Specify priority so important jobs can be processed quickly. |
+| **Persistence**     | Jobs are stored in memory for speed, but logged to disk for safe keeping. |
+| **Federation**      | Horizontal scalability provided through federation by the client. |
+| **Error Handling**  | Bury any job which causes an error for later debugging and inspection.|
 
 Keep in mind that these features are supported out of the box with beanstalk and require no special code within this gem to support. 
 In the end, **beanstalk is the ideal job queue** while also being ridiculously easy to install and setup.
