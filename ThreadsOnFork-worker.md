@@ -24,12 +24,12 @@ $ QUEUES=newsletter-sender,push-message THREADS=2 GARBAGE=1000 rake backburner:t
 You can also configure more advanced options to take control of the threads and garbage for each individual tube in the format of `QUEUE=TUBE_NAME:THREADS_LIMIT:GARBAGE_LIMIT:RETRIES_LIMIT`. For example:
 
 ```
-QUEUE=twitter:10:50:5,parse_page:20:100,send_mail:5,verify_bithday::10 THREADS=2 GARBAGE=1000 rake backburner:fork:work
+QUEUE=twitter:10:50:5,parse_page:20:10,send_mail:5,verify_bithday::10 THREADS=2 GARBAGE=1000 rake backburner:fork:work
 ```
 
 With this:
 
 * twitter tube will have 10 threads, garbage after 50 executions and retry jobs 5 times.
-* parse_page will have 20 threads, garbage after 100 executions and retry as the default.
-* send_mail will have 5 threads, garbage after 10k and retry as the default.
-* verify_birthday will have 2 threads, garbage after 10k and retry 10 times.
+* parse_page will have 20 threads, garbage after 10 executions and retry as the default.
+* send_mail will have 5 threads, garbage after 1k and retry as the default.
+* verify_birthday will have 2 threads, garbage after 1k and retry 10 times.
