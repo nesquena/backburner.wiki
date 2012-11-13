@@ -3,17 +3,23 @@ This worker will create a fork for each tube being watched and then spawn up a c
 
 You can select `ThreadsOnFork` this as the default worker for processing with:
 
+```ruby
 Backburner.configure do |config|
   config.default_worker = Backburner::Workers::ThreadsOnFork
 end
+```
 
 or determine the worker on the fly when invoking work:
 
+```ruby
 Backburner.work('newsletter_sender', :worker => Backburner::Workers::ThreadsOnFork)
+```
 
 or through the rake tasks with:
 
+```
 $ QUEUES=newsletter-sender,push-message THREADS=2 GARBAGE=1000 rake backburner:threads_on_fork:work
+```
 
 You can also configure more advanced options to take control of the threads and garbage for each individual tube in the format of `QUEUE=TUBE_NAME:THREADS_LIMIT:GARBAGE_LIMIT:RETRIES_LIMIT`. For example:
 
