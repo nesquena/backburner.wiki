@@ -10,6 +10,6 @@ Also, check out all the sections below:
  * [[Getting Started]]
  * [[Backburner Tutorial]]
  * [[Defining Workers]]
- * [[Threaded Worker]]
+ * [[ThreadsOnFork Worker]]
  * [[FAQ]]
  * [[TODO]]
