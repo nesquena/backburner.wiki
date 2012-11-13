@@ -1,4 +1,4 @@
-Backburner now supports (as of a ThreadsOnFork worker thanks to [ShadowBelmolve](https://github.com/ShadowBelmolve).
+Backburner now supports (as of a 0.3.0) a ThreadsOnFork worker thanks to [ShadowBelmolve](https://github.com/ShadowBelmolve).
 
 This worker will create a fork for each tube being watched and then spawn up a configurable number of threads to process jobs for each tube. After a configurable number of processed jobs, a new fork will be started to keep the environment clean and protect against memory bloat.
 
