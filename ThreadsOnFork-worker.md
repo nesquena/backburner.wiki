@@ -2,7 +2,7 @@ Backburner now supports (as of a 0.3.0) a ThreadsOnFork worker thanks to [Shadow
 
 This worker will create a fork for each tube being watched and then spawn up a configurable number of threads to process jobs for each tube. After a configurable number of processed jobs, a new fork will be started to keep the environment clean and protect against memory bloat.
 
-You can select `ThreadsOnFork` this as the default worker for processing with:
+You can select `ThreadsOnFork` as the default worker for processing with:
 
 ```ruby
 Backburner.configure do |config|
