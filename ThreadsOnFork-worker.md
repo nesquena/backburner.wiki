@@ -29,7 +29,7 @@ QUEUE=twitter:10:50:5,parse_page:20:10,send_mail:5,verify_bithday::10 THREADS=2 
 
 With this:
 
-* twitter tube will have 10 threads, garbage after 50 executions and retry jobs 5 times.
-* parse_page will have 20 threads, garbage after 10 executions and retry as the default.
-* send_mail will have 5 threads, garbage after 1k and retry as the default.
-* verify_birthday will have 2 threads, garbage after 1k and retry 10 times.
+* `twitter` tube will have 10 threads, garbage after 50 executions and retry jobs 5 times.
+* `parse_page` will have 20 threads, garbage after 10 executions and retry as the default.
+* `send_mail` will have 5 threads, garbage after 1k and retry as the default.
+* `verify_birthday` will have 2 threads, garbage after 1k and retry 10 times.
