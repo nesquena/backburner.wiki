@@ -1,6 +1,16 @@
 In Backburner, there are actually many different strategies for processing jobs
 which are reflected by multiple workers. Custom workers can be defined fairly easily. 
-Simply subclass `Backburner::Worker` and then define a few key methods:
+Simply subclass `Backburner::Worker` and then define a few key methods for the strategy:
+
+|Method|Description|
+|------|-----------|
+| `prepare` |Used to prepare the job queues before job processing starts.|
+| `start` |Actual processing strategy based on how jobs are consumed.|
+| `process_tube_names` |Simple way to modify or manage tube names if needed _(optional)_|
+
+Check out the [simple worker](https://github.com/nesquena/backburner/blob/master/lib/backburner/workers/simple.rb) which is a single-threaded process that processes jobs as simply as possible as well as the [threads_on_fork worker](https://github.com/nesquena/backburner/blob/master/lib/backburner/workers/threads_on_fork.rb) for a more advanced example. You can also check out the [base worker class](https://github.com/nesquena/backburner/blob/master/lib/backburner/worker.rb) which can be helpful.
+
+## Example
 
 ```ruby
 class AlternateWorker < Backburner::Worker
@@ -33,6 +43,8 @@ class AlternateWorker < Backburner::Worker
 end
 ```
 
+## Helpers
+
 When defining you have access to several existing worker methods, a [few key helpers](https://github.com/nesquena/backburner/blob/master/lib/backburner/helpers.rb) as well as
 [several logging methods](https://github.com/nesquena/backburner/blob/master/lib/backburner/logger.rb). The most notable being:
   
@@ -44,7 +56,8 @@ When defining you have access to several existing worker methods, a [few key hel
   * `log_info` - Used to log information to specified logger.
   * `log_error` - Used to log errors to specified logger.
 
-For reference, check out the [simple worker](https://github.com/nesquena/backburner/blob/master/lib/backburner/workers/simple.rb).
+## Usage
+
 Once your worker is defined, you can set the worker as the default with:
 
 ```ruby
