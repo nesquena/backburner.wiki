@@ -8,7 +8,7 @@ Simply subclass `Backburner::Worker` and then define a few key methods for the s
 | `start` |Actual processing strategy based on how jobs are consumed.|
 | `process_tube_names` |Simple way to modify or manage tube names if needed _(optional)_|
 
-Check out the [simple worker](https://github.com/nesquena/backburner/blob/master/lib/backburner/workers/simple.rb) which is a single-threaded process that processes jobs as simply as possible as well as the [threads_on_fork worker](https://github.com/nesquena/backburner/blob/master/lib/backburner/workers/threads_on_fork.rb) for a more advanced example. You can also check out the [base worker class](https://github.com/nesquena/backburner/blob/master/lib/backburner/worker.rb) which can be helpful.
+Check out the [simple worker](https://github.com/nesquena/backburner/blob/master/lib/backburner/workers/simple.rb) which is a single-threaded process that processes jobs as simply as possible. You can also check out the [forking worker](https://github.com/nesquena/backburner/blob/master/lib/backburner/workers/forking.rb) as well as the [threads_on_fork worker](https://github.com/nesquena/backburner/blob/master/lib/backburner/workers/threads_on_fork.rb) for more advanced examples. You can also check out the [base worker class](https://github.com/nesquena/backburner/blob/master/lib/backburner/worker.rb) which can be helpful.
 
 ## Example
 
