@@ -9,7 +9,11 @@ Also, check out all the sections below:
  * [[Setup]]
  * [[Getting Started]]
  * [[Backburner Tutorial]]
- * [[Defining Workers]]
- * [[ThreadsOnFork Worker]]
  * [[FAQ]]
  * [[TODO]]
+
+And the sections on workers:
+
+ * [[Defining Workers]]
+ * [[ThreadsOnFork Worker]]
+ * [[Forking Worker]]
