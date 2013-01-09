@@ -175,7 +175,28 @@ end
 
 ## Processing Jobs
 
-Ok, now all our jobs are backgrounded successfully. Now time to setup workers to process these jobs. For now, let's setup one worker that processes everything. The best way to do this is using [God](http://godrb.com/). Let's create a few god recipes:
+Ok, now all our jobs are backgrounded successfully. Now time to setup workers to process these jobs. For now, let's setup one worker that processes everything. 
+
+### Development
+
+The best way to start a worker __in development mode__ is to use the rake task directly in the foreground:
+
+```
+cd /path/to/rails/app
+rake backburner:work
+```
+
+will process all jobs for your application on all known queues. You can also process the jobs on just one or more queues as well:
+
+```
+QUEUES=newsletter-sender,push-message rake backburner:work
+```
+
+and this will process jobs from these particular queues right in the terminal. This makes debugging jobs and watching processing easy while you are developing.
+
+### Production
+
+The best way to do this in production is using [God](http://godrb.com/). God will start the worker and make sure the worker logs correctly and restarts if it crashes. Let's create a god recipe for the first worker:
 
 ```ruby
 # /etc/god/sample-blog-worker-1
@@ -227,7 +248,7 @@ God.watch do |w|
 end
 ```
 
-Notice the `QUEUES` which specifies the jobs to work. Now you can start the worker:
+Notice the `QUEUES` which specifies the jobs to work. Now you can start the worker with god:
 
 ```bash
 $ god start sample-blog-workers
