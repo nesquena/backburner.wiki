@@ -5,6 +5,6 @@ and [Resque](https://github.com/defunkt/resque) are the first that come to mind 
 The key to understanding the differences in these projects lies in researching the different projects and protocols that power these popular queue libraries under the hood. Every job queue requires a persistence store that jobs are put into and then later pulled out of. In the case of Resque, jobs are processed through **Redis**, a persistent key-value store. In the case of DelayedJob, jobs are processed through 
 **ActiveRecord** and a database such as PostgreSQL.
 
-The work queue underlying these gems tells you infinitely more about the important differences then anything else. Criteria you might want to evaluate for a queue include memory efficiency, throughput performance, priority support, delayed scheduling support, worker scalability, error handling, etc. 
+The work queue underlying these gems tells you infinitely more about the important differences then anything else. Criteria you might want to evaluate for a queue include **memory efficiency**, **throughput performance**, **reliability**, **priority support**, **delayed scheduling support**, **worker scalability**, **error handling**, etc. 
 
 Beanstalk is probably the best solution for job queues available today for many reasons and in most important criteria excels over other job persistence solutions. The real question then is... "[[Why Beanstalk]]?".
