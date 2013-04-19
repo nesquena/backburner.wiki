@@ -27,4 +27,4 @@ Beanstalkd supports the following features out of the box:
 | **Error Handling**  | Bury any job which causes an error for later debugging and inspection.|
 
 Keep in mind that these features are supported out of the box with beanstalk and require no special code within this gem to support. 
-In the end, **beanstalk is the ideal job queue** while also being ridiculously easy to install and setup.
+In the end, **beanstalkd is the ideal job queue** while also being ridiculously easy to install and setup.
