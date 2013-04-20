@@ -15,7 +15,7 @@ The persistence mechanism underlying these gems tells you infinitely more about 
 | Resque     | Redis      | ~3100         | Y*        | Y             | Y*        | 300/sec       |
 | DelayedJob | Database   | ~2000         | Y         | Y             | Y         | 120/sec       |
 
-*: Requires extra plugin code
+(*) Requires extra plugin code
 
 Job throughput based on [Adam's Queue Benchmark](http://adam.heroku.com/past/2010/4/24/beanstalk_a_simple_and_fast_queueing_backend/)
 
