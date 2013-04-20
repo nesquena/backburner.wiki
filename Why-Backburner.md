@@ -22,4 +22,4 @@ Beanstalk is probably the best solution for job queues available today for many 
 
 (*) Requires separate plugin code
 
-Job throughput based on [Adam's Queue Benchmark](http://adam.heroku.com/past/2010/4/24/beanstalk_a_simple_and_fast_queueing_backend/)
+Job throughput based on [Adam's Queue Benchmark](http://adam.heroku.com/past/2010/4/24/beanstalk_a_simple_and_fast_queueing_backend/). Let me know if any other criteria should be added / updated or other libraries added.
