@@ -16,7 +16,7 @@ Beanstalk is probably the best solution for job queues available today for many 
 
 Here's a quick chart for comparison:
 
-| Project | Persistence   | Lines of Code | Scheduling | Named Queues | Priority | Job Throughput | Worker |
+| Project | Persistence   | Lines of Code | Scheduling | Named Queues | Priority | Throughput | Processing |
 | -----------|------------|---------------|-----------|---------------|----------|----------------|------- |
 | Backburner | Beanstalkd | ~1070         | Y         | Y             | Y         | 5200/sec  | All       | 
 | Resque     | Redis      | ~3100         | Y*        | Y             | Y*        | 300/sec   | Forking   |
@@ -27,4 +27,4 @@ Here's a quick chart for comparison:
 
 Job throughput based on [Adam's Queue Benchmark](http://adam.heroku.com/past/2010/4/24/beanstalk_a_simple_and_fast_queueing_backend/). Don't take the numbers too seriously. The benchmark is outdated and not rigorous. Let me know if any other criteria should be added / updated or other libraries added.
 
-"Worker" is dealing with the worker types available out of the box for processing jobs. Resque uses a 'forking' worker, sidekiq uses a 'threaded', but backburner supports either as well as a "best of both worlds" [threads on forks](https://github.com/nesquena/backburner/wiki/ThreadsOnFork-worker) approach.
+"Processing" is dealing with the worker types available out of the box for processing jobs. Resque uses a 'forking' worker, sidekiq uses a 'threaded', but backburner supports either as well as a "best of both worlds" [threads on forks](https://github.com/nesquena/backburner/wiki/ThreadsOnFork-worker) approach.
