@@ -10,7 +10,7 @@ One measure of the power of a job persistence store is how much code is needed w
 The persistence mechanism underlying these gems tells you infinitely more about the important differences then anything else. Criteria you might want to evaluate for a queue include **memory efficiency**, **throughput performance**, **reliability**, **priority support**, **delayed scheduling support**, **worker scalability**, **error handling** and also notice how much of the complicated job processing logic is **baked into the persistence layer** or manually added into **the ruby project code**.
 
 |Project|Persistence|LoC|Scheduling|Multi-Queue|Priority|Job Throughput|
-|-----------|----------|----|-|-|-|---|---------------------
+|-----------|----------|----|-|-|-|---|
 |Backburner|Beanstalkd|1070|Y|Y|Y|5200/sec|
 |Resque|Redis|~3100|Y*|Y|Y*|300/sec|
 
