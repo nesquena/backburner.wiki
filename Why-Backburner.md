@@ -14,6 +14,8 @@ Beanstalk is probably the best solution for job queues available today for many 
 
 ## Quick Comparison
 
+Here's a quick chart for comparison:
+
 | Project | Persistence   | Lines of Code | Scheduling | Named Queues | Priority | Job Throughput | Worker |
 | -----------|------------|---------------|-----------|---------------|----------|----------------|------- |
 | Backburner | Beanstalkd | ~1070         | Y         | Y             | Y         | 5200/sec  | All       | 
