@@ -1,5 +1,4 @@
-Backburner is well tested and has a familiar, no-nonsense approach to job processing but that is of secondary importance.
-Let's face it; there are a lot of options for background job processing. [DelayedJob](https://github.com/collectiveidea/delayed_job),
+Backburner is well tested and has a familiar, no-nonsense approach to job processing but that is of secondary importance. Let's face it; there are a lot of options for background job processing. [DelayedJob](https://github.com/collectiveidea/delayed_job),
 and [Resque](https://github.com/defunkt/resque) are the first that come to mind as the several popular projects in this space. So, how do we make sense of which one to use? And why use Backburner over other alternatives?
 
 The key to understanding the differences in these projects lies in researching the different projects and protocols that power these popular queue libraries under the hood. Every job queue requires a persistence store that jobs are put into and then later pulled out of. In the case of Resque, jobs are processed through **Redis**, a persistent key-value store. In the case of DelayedJob, jobs are processed through 
@@ -8,6 +7,10 @@ The key to understanding the differences in these projects lies in researching t
 One measure of the power of a job persistence store is how much code is needed within ruby to produce the desired job processing features. For example, redis does not support many queue operations out of the box (i.e scheduling) so to achieve the job queue, resque has **~3091** lines of source code plus **~1100** in resque-scheduler if you want to schedule jobs. Similarly, ActiveRecord was not built to support job queues and DelayedJob has **~2000** lines of source code and requires constant polling of the underlying database. In contrast, Backburner has **~1000** lines of source code. That all said, **lines of code** is actually a **terrible metric** to learn anything useful about a project, we are better off digging deeper into the underlying persistence stores.
 
 The persistence mechanism underlying these gems tells you infinitely more about the important differences then anything else. Criteria you might want to evaluate for a queue include **memory efficiency**, **throughput performance**, **reliability**, **priority support**, **delayed scheduling support**, **worker scalability**, **error handling** and also notice how much of the complicated job processing logic is **baked into the persistence layer** or manually added into **the ruby project code**.
+
+Beanstalk is probably the best solution for job queues available today for many reasons and in most important criteria excels over other job persistence solutions. The real question then is... "[[Why Beanstalk]]?".
+
+## Quick Comparison
 
 | Project | Persistence   | Lines of Code | Scheduling | Named Queues | Priority | Job Throughput |
 | -----------|------------|---------------|-----------|---------------|----------|----------------|
@@ -18,5 +21,3 @@ The persistence mechanism underlying these gems tells you infinitely more about 
 (*) Requires separate plugin code
 
 Job throughput based on [Adam's Queue Benchmark](http://adam.heroku.com/past/2010/4/24/beanstalk_a_simple_and_fast_queueing_backend/)
-
-Beanstalk is probably the best solution for job queues available today for many reasons and in most important criteria excels over other job persistence solutions. The real question then is... "[[Why Beanstalk]]?".
