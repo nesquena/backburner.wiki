@@ -20,10 +20,10 @@ Here's a quick chart for comparison:
 | -----------|------------|---------------|-----------|---------------|----------|----------------|------- |
 | Backburner | Beanstalkd | ~1070         | Y         | Y             | Y         | 5200/sec  | All       | 
 | Resque     | Redis      | ~3100         | Y*        | Y             | Y*        | 300/sec   | Forking   |
-| SideKiq    | Redis      | ~2850         | Y*        | Y             | Y*        | Unknown   | Threaded  |
+| SideKiq    | Redis      | ~2850         | Y         | Y             | Y*        | Unknown   | Threaded  |
 | DelayedJob | Database   | ~2000         | Y         | Y             | Y         | 120/sec   | Simple    |
 
-(*) Requires separate plugin code
+(*) Requires separate plugin code or incomplete
 
 Job throughput based on [Adam's Queue Benchmark](http://adam.heroku.com/past/2010/4/24/beanstalk_a_simple_and_fast_queueing_backend/). Don't take the numbers too seriously. The benchmark is outdated and not rigorous. Let me know if any other criteria should be added / updated or other libraries added.
 
