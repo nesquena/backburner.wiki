@@ -16,12 +16,12 @@ Beanstalk is probably the best solution for job queues available today for many 
 
 Here's a quick chart for comparison:
 
-| Project | Persistence   | Processing | LoC | Scheduling | Named Queues | Retry | Priority | Throughput | 
+| Project | Persistence   | Processing |  Throughput | LoC | Scheduling | Named Queues | Retry | Priority |
 | -----------|------------|---------------|-----------|------|---------|----------|------------|------- |
-| Backburner | Beanstalkd | All            |  ~1070         | Y      | Y      | Y    | Y    | 5200/sec  | 
-| Resque     | Redis      | Forking        | ~3100         | Y*     | Y      | Y*   | Y*   | 300/sec   | 
-| Sidekiq    | Redis      | Multi-Threaded | ~2850         | Y      | Y      | Y    | Y    | 800/sec   | 
-| DelayedJob | Database   | Single-Threaded | ~2000          | Y      | Y      | Y    | Y    | 120/sec   | 
+| Backburner | Beanstalkd | All            |  5200/sec  | ~1070         | Y      | Y      | Y    | Y    | 
+| Resque     | Redis      | Forking        |  300/sec   | ~3100         | Y*     | Y      | Y*   | Y*   |
+| Sidekiq    | Redis      | Multi-Threaded | 800/sec   | ~2850         | Y      | Y      | Y    | Y    |  
+| DelayedJob | Database   | Single-Threaded |120/sec   |  ~2000          | Y      | Y      | Y    | Y    | 
 
 (*) Requires separate plugin code or incomplete
 
