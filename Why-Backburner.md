@@ -29,4 +29,4 @@ Lines of code determined using very naively using `git ls-files | grep lib | xar
 
 Job throughput based on [Adam's Queue Benchmark](http://adam.heroku.com/past/2010/4/24/beanstalk_a_simple_and_fast_queueing_backend/). Don't take the numbers too seriously. The benchmark is outdated and not rigorous. Let me know if any other criteria should be added / updated or other libraries added.
 
-"Processing" is dealing with the worker types available out of the box for processing jobs. Resque uses a 'forking' worker, sidekiq uses a 'threaded', but backburner supports either as well as a "best of both worlds" [threads on forks](https://github.com/nesquena/backburner/wiki/ThreadsOnFork-worker) approach.
+"Processing" is comparing the strategy the worker uses tom process jobs out of the box. Resque uses a 'forking' worker, sidekiq uses a 'threaded' one, but backburner supports either as well as a "best of both worlds" [threads on forks](https://github.com/nesquena/backburner/wiki/ThreadsOnFork-worker) approach.
