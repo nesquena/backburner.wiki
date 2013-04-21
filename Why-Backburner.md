@@ -20,8 +20,8 @@ Here's a quick chart for comparison:
 | -----------|------------|---------------|-----------|------|---------|----------|------------|------- |
 | Backburner | Beanstalkd | Any            |  5200/sec  | ~1070         | Y      | Y      | Y    | Y    | 
 | Resque     | Redis      | Forking        |  300/sec   | ~3100         | Y*     | Y      | Y*   | Y*   |
-| Sidekiq    | Redis      | Multi-Threaded | 800/sec   | ~2850         | Y      | Y      | Y    | Y    |  
-| DelayedJob | Database   | Single-Threaded |120/sec   |  ~2000          | Y      | Y      | Y    | Y    | 
+| Sidekiq    | Redis      | Multi-Thread | 800/sec   | ~2850         | Y      | Y      | Y    | Y    |  
+| DelayedJob | Database   | Single-Thread |120/sec   |  ~2000          | Y      | Y      | Y    | Y    | 
 
 (*) Requires separate plugin code or incomplete
 
