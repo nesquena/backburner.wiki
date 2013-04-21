@@ -18,7 +18,7 @@ Here's a quick chart for comparison:
 
 | Project | Persistence   | Processing |  Throughput | LoC | Scheduling | Named Queues | Retry | Priority |
 | -----------|------------|---------------|-----------|------|---------|----------|------------|------- |
-| Backburner | Beanstalkd | All            |  5200/sec  | ~1070         | Y      | Y      | Y    | Y    | 
+| Backburner | Beanstalkd | Any            |  5200/sec  | ~1070         | Y      | Y      | Y    | Y    | 
 | Resque     | Redis      | Forking        |  300/sec   | ~3100         | Y*     | Y      | Y*   | Y*   |
 | Sidekiq    | Redis      | Multi-Threaded | 800/sec   | ~2850         | Y      | Y      | Y    | Y    |  
 | DelayedJob | Database   | Single-Threaded |120/sec   |  ~2000          | Y      | Y      | Y    | Y    | 
