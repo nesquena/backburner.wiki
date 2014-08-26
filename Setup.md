@@ -45,6 +45,8 @@ The key options available are:
 | `retry_delay`    | Integer defines the base time to wait (in secs) between job retries. |
 | `logger`         | Logger recorded to when backburner wants to report info or errors.   |
 
+### Worker configs
+
 a simple example of the three possible worker configs, choose 1 of the 3 options:
 
 ```ruby
