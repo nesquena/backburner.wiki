@@ -44,3 +44,22 @@ The key options available are:
 | `max_job_retries`| Integer defines how many times to retry a job before burying.        |
 | `retry_delay`    | Integer defines the base time to wait (in secs) between job retries. |
 | `logger`         | Logger recorded to when backburner wants to report info or errors.   |
+
+a simple example of the three possible worker configs, choose 1 of the 3 options:
+
+```ruby
+Backburner.configure do |config|
+  #
+  # ... <your configs here>
+  #
+
+  # configs for one worker
+  config.default_worker   = Backburner::Workers::Simple
+  # configs for one forking worker
+  config.default_worker   = Backburner::Workers::Forking
+  # configs for ThreadsOnFork
+  # "backburner-jobs:threads:garbage_collect:retries"
+  config.default_queues   = ["backburner-jobs:20:1000:5"]
+  config.default_worker   = Backburner::Workers::ThreadsOnFork
+end
+```
