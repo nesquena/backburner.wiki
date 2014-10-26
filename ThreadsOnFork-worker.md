@@ -34,3 +34,22 @@ With this:
 * `parse_page` will have 20 threads, garbage after 10 executions and retry as the default.
 * `send_mail` will have 5 threads, garbage after 1k and retry as the default.
 * `verify_birthday` will have 2 threads, garbage after 1k and retry 10 times.
+
+Also queue name with settings can be specified in job class:
+```ruby
+class TwitterJob
+  include Backburner::Queue
+  queue 'twitter:10:50:5'
+end
+```
+or queue settings can be configured at class level like this:
+```ruby
+class TwitterJob
+  include Bacburner::Queue
+  queue 'twitter'
+  queue_jobs_limit 10
+  queue_garbage_limit 50
+  queue_retry_limit  5
+end
+```
+*Note: class level settings override settings specified in name.
