@@ -45,7 +45,7 @@ end
 or queue settings can be configured at class level like this:
 ```ruby
 class TwitterJob
-  include Bacburner::Queue
+  include Backburner::Queue
   queue 'twitter'
   queue_jobs_limit 10
   queue_garbage_limit 50
