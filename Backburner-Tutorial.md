@@ -41,7 +41,7 @@ class User
 
   def reset_password!
     # ...reset password
-    UserMailer.deliver_reset_password(user_id)
+    UserMailer.deliver_reset_password(self.id)
   end
 
   def deliver_welcome_email
