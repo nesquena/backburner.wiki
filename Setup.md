@@ -65,3 +65,16 @@ Backburner.configure do |config|
   config.default_worker   = Backburner::Workers::ThreadsOnFork
 end
 ```
+
+## New-Relic Agent
+
+If you want to setup instrumentation for Backburner on New Relic, follow NewRelic's instructions on adding the gem and configuring the agent with the YAML file. Then, in an initializer, add the following:
+
+```ruby
+if defined?(::NewRelic)
+  Backburner::Job.include ::NewRelic::Agent::Instrumentation::ControllerInstrumentation
+  Backburner::Job.add_transaction_tracer :process, category: :task
+end
+```
+
+This will attach the transaction tracer to the Backburner task processor. 
